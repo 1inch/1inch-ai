@@ -84,11 +84,10 @@ Find an API endpoint in the documentation
 
 ## Known limitation: `list_opened` ignores its chain filter
 
-`aqua` with `action: list_opened` accepts `chainId` but the endpoint behind it filters on a different
-parameter name, so every request returns the same mixed-chain feed, while `maker_stats` and
-`list_maker_strategies` do honour their filter. The plugin reports each row's `chainId` and does not
-present the feed as a single-chain list. Fixing the filter is a server-side change; it cannot be
-corrected in this package.
+`aqua` with `action: list_opened` accepts `chainId` but the endpoint behind it filters on `chainIds`,
+so every request returns the same mixed-chain feed, while `maker_stats` and `list_maker_strategies`
+do honour their filter. The plugin reports each row's `chainId` and does not present the feed as a
+single-chain list. Fixing the filter is a server-side change; it cannot be corrected in this package.
 
 ## Layout
 
