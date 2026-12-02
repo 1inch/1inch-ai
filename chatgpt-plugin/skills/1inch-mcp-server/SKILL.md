@@ -51,7 +51,7 @@ user has no way to review or sign anything this connection produces.
 | ------------------------------------------ | -------------------------------------------- |
 | "What's the 1inch spot price endpoint?"    | `search`                                     |
 | "Show me a 1inch SDK example"              | `list_examples`, then `get_example`          |
-| "Which Aqua strategies are open on Base?"  | `aqua` → `list_opened`                        |
+| "Which Aqua strategies are open on Base?"  | `aqua` → `list_opened`, then report each row's chain |
 | "What are this maker's fees and APY?"      | `aqua` → `maker_stats`                        |
 | "Swap 100 USDC for ETH"                    | Not available here — explain and point above |
 

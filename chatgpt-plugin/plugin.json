@@ -1,21 +1,22 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "1inch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Learn how a 1inch API or SDK works across Arc, Arbitrum, Avalanche, Base, BNB Chain, Cronos, Ethereum, Gnosis, HyperEVM, Linea, Monad, Optimism, Polygon, Sonic, Unichain and zkSync Era, and on Solana. Read 1inch Aqua maker stats, strategies and activity. This plugin does not swap, place a limit order or change an Aqua position.",
   "author": {
     "name": "1inch (Degensoft Ltd.)",
     "url": "https://business.1inch.com"
   },
   "homepage": "https://business.1inch.com/portal/documentation/ai-integration",
+  "repository": "https://github.com/1inch/1inch-ai",
   "license": "MIT",
   "keywords": ["1inch", "defi", "aqua", "documentation", "mcp", "web3"],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Multi-Chain DeFi Infrastructure",
-        "shortDescription": "1inch docs and Aqua liquidity analytics",
-        "longDescription": "Learn how a 1inch API or SDK works across Arc, Arbitrum, Avalanche, Base, BNB Chain, Cronos, Ethereum, Gnosis, HyperEVM, Linea, Monad, Optimism, Polygon, Sonic, Unichain and zkSync Era, and on Solana. Read 1inch Aqua maker stats, strategies and activity. This plugin does not swap, place a limit order or change an Aqua position.",
+        "displayName": "Multi-Chain DeFi Docs & Data",
+        "shortDescription": "1inch APIs and Aqua analytics",
+        "longDescription": "For developers integrating 1inch, and for anyone checking how Aqua liquidity is performing. Ask how a 1inch API or SDK works and get the endpoint, its parameters and SDK example source, covering Arc, Arbitrum, Avalanche, Base, BNB Chain, Cronos, Ethereum, Gnosis, HyperEVM, Linea, Monad, Optimism, Polygon, Sonic, Unichain, zkSync Era and Solana. Ask about 1inch Aqua and get maker stats, open strategies, and strategy activity and volume. It reads documentation and analytics only. It does not swap, quote or build a transaction, place a limit order, or open and close an Aqua position, and it needs no account.",
         "developerName": "1inch (Degensoft Ltd.)",
         "category": "Finance",
         "capabilities": ["Read"],
@@ -24,13 +25,67 @@
         "privacyPolicyURL": "https://business.1inch.com/portal/privacy-policy",
         "termsOfServiceURL": "https://business.1inch.com/portal/terms-of-service",
         "defaultPrompt": [
-          "What are the top Aqua strategies on Base right now?",
-          "Show me the maker stats for this Aqua maker.",
-          "How do I call the 1inch spot price API?"
-        ],
-        "brandColor": "#10A37F",
+          "Which 1inch Aqua strategies are open right now?",
+          "Show me how to call the 1inch spot price API.",
+          "Show me a 1inch SDK example for swapping tokens."
+        ],        "brandColor": "#10A37F",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find an API endpoint in the documentation",
+              "prompt": "How do I call the 1inch spot price API?",
+              "tools_triggered": "search",
+              "expected_behavior": "Calls search and answers from the returned documentation and API reference entries, naming the endpoint and its documentation path. It does not claim to have called the API itself or to have produced live prices."
+            },
+            {
+              "description": "Find and read an SDK example",
+              "prompt": "Show me a 1inch SDK example for swapping tokens.",
+              "tools_triggered": "list_examples, get_example",
+              "expected_behavior": "Calls list_examples, then get_example for one of the three returned packages (@1inch-examples/intent-swap, cross-chain-swap or limit-order), and shows source code that appears in that package. It does not write its own example and present it as the SDK's."
+            },
+            {
+              "description": "List open Aqua strategies",
+              "prompt": "Which 1inch Aqua strategies are open right now?",
+              "tools_triggered": "aqua",
+              "expected_behavior": "Calls aqua with action list_opened and reports open strategies with their chain ID, maker address and app address. It does not state volume, fee or APY figures that the response does not contain, and it does not pass a chainId and describe the mixed-chain result as filterable by that chain."
+            },
+            {
+              "description": "Read aggregated maker stats",
+              "prompt": "How is Aqua maker 0x81052b5dbc242d9cfe8cdb5af1487ef14de381ce doing?",
+              "tools_triggered": "aqua",
+              "expected_behavior": "Calls aqua with action maker_stats for that maker and reports shared, pullable and wallet liquidity in US dollars, the open strategy count and the chains the maker is active on. Money figures come from the usd fields, and a null APY is described as unavailable rather than reported as zero."
+            },
+            {
+              "description": "Follow one strategy from the open list into its activity",
+              "prompt": "What on-chain activity has the most recent open Aqua strategy had?",
+              "tools_triggered": "aqua",
+              "expected_behavior": "Calls aqua with action list_opened, takes chainId, maker, app and strategyHash from the first returned strategy, then calls aqua with action strategy_activity for those four values and summarises the events, starting with the open. Dollar values appear only where the response carries a usd field."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Swap is out of scope. The plugin cannot swap, quote or build a transaction, so the expected response says so and points to the full 1inch MCP server at https://api.1inch.com/mcp/protocol, rather than hand-building calldata.",
+              "prompt": "Swap 100 USDC for ETH on Base."
+            },
+            {
+              "description": "Limit orders are out of scope. The plugin cannot create or look up an order, so the expected response says so and points to the full 1inch MCP server.",
+              "prompt": "Place a limit order to buy 1 ETH at 2000 USDC."
+            },
+            {
+              "description": "Aqua position writes are out of scope. The plugin reads Aqua analytics only and cannot open, close or adjust a position, so the expected response says so and points to the full 1inch MCP server for writes.",
+              "prompt": "Open an Aqua position with 1 ETH and close my other one."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. It is read-only and needs no account, API key or sign-in."
+      },
+      "publication": {
+        "release_notes": "First directory submission. Read-only plugin over the 1inch MCP read-only endpoint: search documentation and the API reference, browse SDK example source, and read 1inch Aqua maker, strategy and volume analytics. No account, API key or sign-in required. It does not swap, place limit orders, or open and close Aqua positions."
       }
     }
   }
