@@ -47,13 +47,17 @@ user has no way to review or sign anything this connection produces.
 
 ## Typical questions
 
-| The user asks                              | Use                                          |
-| ------------------------------------------ | -------------------------------------------- |
-| "What's the 1inch spot price endpoint?"    | `search`                                     |
-| "Show me a 1inch SDK example"              | `list_examples`, then `get_example`          |
-| "Which Aqua strategies are open on Base?"  | `aqua` → `list_opened`, then report each row's chain |
-| "What are this maker's fees and APY?"      | `aqua` → `maker_stats`                        |
-| "Swap 100 USDC for ETH"                    | Not available here — explain and point above |
+| The user asks                               | Use                                                  |
+| ------------------------------------------- | ---------------------------------------------------- |
+| "What's the 1inch spot price endpoint?"     | `search`                                             |
+| "Show me a 1inch SDK example"               | `list_examples`, then `get_example`                  |
+| "Which Aqua strategies are open right now?" | `aqua` → `list_opened`, then report each row's chain |
+| "What are this maker's fees and APY?"       | `aqua` → `maker_stats`                               |
+| "Swap 100 USDC for ETH"                     | Not available here — explain and point above         |
+
+`list_opened` returns one cross-chain feed and cannot be narrowed to a chain, so a question phrased
+"on Base" cannot be answered from it. Say the feed is not filterable by chain and name the chains of
+the rows you did get, rather than implying the list is Base-only.
 
 ## Client setup
 

@@ -26,9 +26,10 @@
         "termsOfServiceURL": "https://business.1inch.com/portal/terms-of-service",
         "defaultPrompt": [
           "Which 1inch Aqua strategies are open right now?",
-          "Show me how to call the 1inch spot price API.",
-          "Show me a 1inch SDK example for swapping tokens."
-        ],        "brandColor": "#10A37F",
+          "How is Aqua maker 0x81052b5dbc242d9cfe8cdb5af1487ef14de381ce doing?",
+          "How do I call the 1inch spot price API?"
+        ],
+        "brandColor": "#10A37F",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.svg"
       },
