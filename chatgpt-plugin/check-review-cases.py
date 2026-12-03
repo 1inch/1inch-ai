@@ -25,18 +25,19 @@ ENDPOINT = json.loads((ROOT / "mcp.json").read_text())["mcpServers"]["1inch"]["u
 # calls the case says the assistant should make; `expect` is the evidence the case promises.
 # `chain_follow` marks a case whose second call takes its arguments from the first response.
 CASES = {
-    "Find an API endpoint in the documentation": {
-        "calls": [("search", {"query": "spot price API endpoint", "limit": 5, "include_body": False})],
-        "expect": ["results"],
+    "Explain what the MCP server can do": {
+        "calls": [("search", {"query": "1inch MCP server tools available", "limit": 4, "include_body": False})],
+        "expect": ["results", "/documentation/ai-integration/mcp-server"],
     },
-    "Find and read an SDK example": {
-        # Without `file`, get_example returns every file as a JSON map, so the case reads one file to
-        # get the same "// File: <path>" source view the user sees.
+    "Learn how to swap tokens with the SDK": {
+        # A starter prompt, so the reviewer's click must reach real package source: search for the
+        # guidance, list what exists, then read one file.
         "calls": [
+            ("search", {"query": "1inch SDK swap tokens", "limit": 3, "include_body": False}),
             ("list_examples", {}),
             ("get_example", {"name": "@1inch-examples/intent-swap", "file": "src/evm/swap-erc20.ts"}),
         ],
-        "expect": ["examples", "count", "// File: src/evm/swap-erc20.ts", "createFusionSDK"],
+        "expect": ["results", "examples", "count", "// File: src/evm/swap-erc20.ts", "createFusionSDK"],
     },
     "List open Aqua strategies": {
         "calls": [("aqua", {"action": "list_opened", "limit": 5})],

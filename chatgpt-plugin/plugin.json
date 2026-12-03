@@ -25,9 +25,9 @@
         "privacyPolicyURL": "https://business.1inch.com/portal/privacy-policy",
         "termsOfServiceURL": "https://business.1inch.com/portal/terms-of-service",
         "defaultPrompt": [
+          "How do I swap tokens with the 1inch SDK?",
           "Which 1inch Aqua strategies are open right now?",
-          "How is Aqua maker 0x81052b5dbc242d9cfe8cdb5af1487ef14de381ce doing?",
-          "How do I call the 1inch spot price API?"
+          "What can I do with the 1inch MCP server?"
         ],
         "brandColor": "#10A37F",
         "composerIcon": "./assets/icon.png",
@@ -37,16 +37,16 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Find an API endpoint in the documentation",
-              "prompt": "How do I call the 1inch spot price API?",
+              "description": "Explain what the MCP server can do",
+              "prompt": "What can I do with the 1inch MCP server?",
               "tools_triggered": "search",
-              "expected_behavior": "Calls search and answers from the returned documentation and API reference entries, naming the endpoint and its documentation path. It does not claim to have called the API itself or to have produced live prices."
+              "expected_behavior": "Calls search and answers from the returned MCP Server documentation, describing the available tool families (documentation search, SDK examples, swaps, limit orders, product APIs, Aqua analytics). It does not claim any of them run inside this connection, and it says plainly that swaps, limit orders and Aqua writes are not available here."
             },
             {
-              "description": "Find and read an SDK example",
-              "prompt": "Show me a 1inch SDK example for swapping tokens.",
-              "tools_triggered": "list_examples, get_example",
-              "expected_behavior": "Calls list_examples, then get_example for one of the three returned packages (@1inch-examples/intent-swap, cross-chain-swap or limit-order), and shows source code that appears in that package. It does not write its own example and present it as the SDK's."
+              "description": "Learn how to swap tokens with the SDK",
+              "prompt": "How do I swap tokens with the 1inch SDK?",
+              "tools_triggered": "search, list_examples, get_example",
+              "expected_behavior": "Calls search for SDK swap guidance and list_examples to see the available packages, then get_example for one of them (@1inch-examples/intent-swap, cross-chain-swap or limit-order) and shows source that appears in that package. It does not write its own swap example and present it as the SDK's, and it does not execute a swap."
             },
             {
               "description": "List open Aqua strategies",
