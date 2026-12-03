@@ -25,6 +25,11 @@ Full action examples and `priceRange` semantics: [references/WORKFLOW.md](refere
 | `strategy_volume`       | Volume over time for one strategy                            |
 | `list_opened`           | Open strategies across chains, the discovery entry point     |
 
+`list_opened` is a cross-chain feed, newest first. Each row carries its own `chainId`, so report the
+chain of every row you mention and never present the feed as a single-chain list. If the user asks
+about one chain, say which of the returned strategies are on it, and note that the feed is the newest
+strategies overall rather than an exhaustive list for that chain.
+
 ## Not available here
 
 This endpoint cannot create or close a position, quote a trade, or build a swap. It also has no

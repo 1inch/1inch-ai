@@ -24,7 +24,11 @@ swap action here, and no wallet to sign with.
    `{ "action": "strategy_volume", "chainId": 1, "maker": "0xabc...", "app": "0x4a05...", "strategyHash": "0xaaaa...aaaa", "granularity": "1d" }`
 
 6. **list_opened** — system-wide feed of currently open strategies across chains:
-   `{ "action": "list_opened", "chainId": [1], "app": "0x4a05...", "limit": 100 }`
+   `{ "action": "list_opened", "app": "0x4a05...", "limit": 100 }`
+
+   One feed, newest first, across every chain. Take `chainId`, `maker`, `app` and `strategyHash` from
+   a row to drill into it, and report each row's own chain rather than presenting the feed as a
+   filtered view of one chain.
 
 ## Choosing an action
 

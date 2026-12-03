@@ -35,13 +35,68 @@ repository root.
 For a personal or workspace custom connector, add the read-only 1inch MCP server URL and leave
 authentication off.
 
+## Submitting to the plugin directory
+
+The review metadata the OpenAI directory asks for lives in `plugin.json` under
+`extensions.com.openai`, so it travels with the ZIP:
+
+| Field | Where | Notes |
+| --- | --- | --- |
+| Listing text and links | `interface` | `displayName` and `shortDescription` are capped at 30 characters for submission. |
+| Five positive test cases | `review.test_cases.positive` | Each names the prompt, the tools it should trigger and the expected behavior. |
+| Three negative test cases | `review.test_cases.negative` | Prompts the plugin must decline, with the scope it should state instead. |
+| Commerce | `review.commerce` | `false`: the plugin sells nothing and takes no payment. |
+| Release notes | `publication.release_notes` | What this package version changes. |
+
+Test cases are read-only in the dashboard once imported, so edit them here and upload a new ZIP
+rather than in the portal.
+
+Two things are entered in the portal and cannot come from the ZIP:
+
+- **Video walkthrough URL.** A recording that runs the test cases above. The portal keeps its own
+  field for it under **Review information → Review details**.
+- **Countries.** The availability list under **Countries and translations**.
+
+If you add a `demo_recording_url` under `review` later, remember that omission preserves the value
+already saved in the dashboard, so a recording entered there survives a new ZIP.
+
+`validate-manifests.py` checks the schemas and the submission limits, so a package that would pass
+upload but fail at submission fails locally instead:
+
+```
+$ python3 chatgpt-plugin/validate-manifests.py
+OK   plugin.json
+OK   plugin.json (submission fields)
+OK   mcp.json
+```
+
+`check-review-cases.py` sends the tool calls each positive case declares to the live read-only
+endpoint and asserts the fields the case promises come back. The directory requires every positive
+case to be run before submission, and this is also how a case whose expected behavior names
+something the server does not return gets caught before review:
+
+```
+$ python3 chatgpt-plugin/check-review-cases.py
+Find an API endpoint in the documentation
+  OK   1 call(s), all expected fields present
+...
+```
+
+## Known limitation: `list_opened` ignores its chain filter
+
+`aqua` with `action: list_opened` accepts `chainId` but the endpoint behind it filters on `chainIds`,
+so every request returns the same mixed-chain feed, while `maker_stats` and `list_maker_strategies`
+do honour their filter. The plugin reports each row's `chainId` and does not present the feed as a
+single-chain list. Fixing the filter is a server-side change; it cannot be corrected in this package.
+
 ## Layout
 
 ```
 chatgpt-plugin/
-  plugin.json              plugin manifest and listing metadata
+  plugin.json              plugin manifest, listing metadata and review cases
   mcp.json                 the read-only MCP server connection
-  validate-manifests.py    checks both files against their published schemas
+  validate-manifests.py    checks both files against their schemas and the submission limits
+  check-review-cases.py    runs the positive review cases against the live endpoint
   assets/
     icon.png               square 256x256 composer icon
     logo.svg               listing logo
