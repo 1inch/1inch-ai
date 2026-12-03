@@ -14,34 +14,33 @@ It talks to the network, so it is a separate run from `validate-manifests.py`.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-ENDPOINT = json.loads((ROOT / "mcp.json").read_text())["mcpServers"]["1inch"]["url"]
+ENDPOINT = os.environ.get("MCP_READ_ONLY_ENDPOINT") or json.loads((ROOT / "mcp.json").read_text())["mcpServers"]["1inch"]["url"]
 
 # One entry per positive case in plugin.json, matched by its description. The calls are the tool
 # calls the case says the assistant should make; `expect` is the evidence the case promises.
 # `chain_follow` marks a case whose second call takes its arguments from the first response.
 CASES = {
-    "Explain what the MCP server can do": {
-        "calls": [("search", {"query": "1inch MCP server tools available", "limit": 4, "include_body": False})],
-        "expect": ["results", "/documentation/ai-integration/mcp-server"],
-    },
-    "Learn how to swap tokens with the SDK": {
-        # A starter prompt, so the reviewer's click must reach real package source: search for the
-        # guidance, list what exists, then read one file.
-        "calls": [
-            ("search", {"query": "1inch SDK swap tokens", "limit": 3, "include_body": False}),
-            ("list_examples", {}),
-            ("get_example", {"name": "@1inch-examples/intent-swap", "file": "src/evm/swap-erc20.ts"}),
-        ],
-        "expect": ["results", "examples", "count", "// File: src/evm/swap-erc20.ts", "createFusionSDK"],
+    "Check a live same-chain swap quote": {
+        "calls": [("get_swap_quote", {"chain": 1, "src": "ETH", "dst": "USDC", "amount": "1"})],
+        "expect": ["chainId", "srcAmount", "srcAmountRaw", "dstAmountRaw", "readOnly"],
     },
     "List open Aqua strategies": {
         "calls": [("aqua", {"action": "list_opened", "limit": 5})],
         "expect": ["items", "chainId", "maker", "app", "strategyHash"],
+    },
+    "Show gasless Permit2 swap SDK code": {
+        "calls": [
+            ("search", {"query": "Permit2 gasless intent swap", "limit": 3, "include_body": False}),
+            ("list_examples", {}),
+            ("get_example", {"name": "@1inch-examples/intent-swap", "file": "src/evm/swap-with-permit2.ts"}),
+        ],
+        "expect": ["results", "examples", "count", "// File: src/evm/swap-with-permit2.ts", "Permit2"],
     },
     "Read aggregated maker stats": {
         "calls": [("aqua", {"action": "maker_stats", "address": "0x81052b5dbc242d9cfe8cdb5af1487ef14de381ce"})],
