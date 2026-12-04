@@ -93,7 +93,7 @@ chatgpt-plugin/
   assets/
     icon.png               square 256x256 composer icon
     logo.svg               listing logo
-  skills/                  instructions the assistant follows for quotes, docs and Aqua questions
+  skills/                  Aqua analytics workflow instructions (`1inch-aqua`)
 ```
 
 Skills live in `skills/`. They are self-contained rather than shared with the other plugins in this

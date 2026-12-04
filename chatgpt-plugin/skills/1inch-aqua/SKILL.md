@@ -30,12 +30,13 @@ chain of every row you mention and never present the feed as a single-chain list
 about one chain, say which of the returned strategies are on it, and note that the feed is the newest
 strategies overall rather than an exhaustive list for that chain.
 
-## Not available here
+## Not available on `aqua`
 
-This endpoint cannot create or close a position, quote a trade, or build a swap. It also has no
-`walletconnect` tool, so there is no way to sign anything. If the user wants to open or close a
-position, say that this connection is analytics-only and that the full 1inch MCP server at
-`https://api.1inch.com/mcp/protocol` handles writes.
+The `aqua` tool on this endpoint is analytics-only: it cannot create or close a position, quote an
+Aqua strategy swap, or build swap calldata. It also has no `walletconnect` tool, so there is no way
+to sign anything. If the user wants to open or close an Aqua position, say that this connection is
+read-only and that the full 1inch MCP server at `https://api.1inch.com/mcp/protocol` handles
+writes.
 
 Do not construct calldata, RPC calls or transactions by hand. The user cannot review or sign
 anything this connection produces.

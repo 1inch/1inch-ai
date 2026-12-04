@@ -3,8 +3,8 @@
 Aqua is shared-liquidity market making: makers **ship** strategies (XYC AMM programs executed by
 the Swap VM) and takers swap against them through the AquaSwapVMRouter.
 
-This endpoint reads that system's analytics. It cannot write to it: there is no ship, dock, quote or
-swap action here, and no wallet to sign with.
+This endpoint reads Aqua analytics only. The `aqua` tool cannot write to it: there is no Aqua
+ship, dock, strategy-quote or build-swap action here, and no wallet to sign with.
 
 ## Read actions
 
