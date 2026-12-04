@@ -26,7 +26,7 @@ around.
 This plugin is distributed as a package in this repository. To install it in ChatGPT:
 
 1. Validate the manifests: `python3 validate-manifests.py` (needs `jsonschema`).
-2. Create the ZIP: `cd chatgpt-plugin && zip -r ../1inch-plugin.zip .`
+2. Create a clean ZIP: `cd chatgpt-plugin && rm -f ../1inch-plugin.zip && zip -r ../1inch-plugin.zip .`
 3. In ChatGPT, open **Plugins**, choose **Upload new or existing plugin**, and select the ZIP.
 
 `plugin.json` must sit at the ZIP root, so run `zip` from inside this directory rather than from the
@@ -45,20 +45,15 @@ The review metadata the OpenAI directory asks for lives in `plugin.json` under
 | Listing text and links | `interface` | `displayName` and `shortDescription` are capped at 30 characters for submission. |
 | Five positive test cases | `review.test_cases.positive` | Each names the prompt, the tools it should trigger and the expected behavior. |
 | Three negative test cases | `review.test_cases.negative` | Prompts the plugin must decline, with the scope it should state instead. |
+| Walkthrough video URL | `review.demo_recording_url` | Direct URL to `assets/chatgpt-plugin-walkthrough.mp4` (stored outside `chatgpt-plugin/` so the ZIP stays small). |
 | Commerce | `review.commerce` | `false`: the plugin sells nothing and takes no payment. |
 | Release notes | `publication.release_notes` | What this package version changes. |
 
 Test cases are read-only in the dashboard once imported, so edit them here and upload a new ZIP
 rather than in the portal.
 
-Two things are entered in the portal and cannot come from the ZIP:
-
-- **Video walkthrough URL.** A recording that runs the test cases above. The portal keeps its own
-  field for it under **Review information → Review details**.
-- **Countries.** The availability list under **Countries and translations**.
-
-If you add a `demo_recording_url` under `review` later, remember that omission preserves the value
-already saved in the dashboard, so a recording entered there survives a new ZIP.
+Country availability is entered in the portal under **Countries and translations** (or via
+`publication.countries`).
 
 `validate-manifests.py` checks the schemas and the submission limits, so a package that would pass
 upload but fail at submission fails locally instead:
