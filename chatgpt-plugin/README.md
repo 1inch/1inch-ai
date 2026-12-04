@@ -1,24 +1,24 @@
 # 1inch — ChatGPT plugin
 
-A ChatGPT plugin for learning about 1inch and reading Aqua analytics. It answers questions about
-1inch APIs and shows maker stats, strategies and activity. It is read-only by design: it cannot
-prepare or send a transaction.
+A read-only ChatGPT plugin for checking live indicative same-chain EVM swap quotes, learning about
+1inch APIs and SDKs and inspecting 1inch Aqua analytics. It is read-only by design: it cannot build
+transaction calldata, connect a wallet or execute trades.
 
 | | |
 | --- | --- |
-| Best for | Questions about 1inch APIs, and Aqua analytics |
-| Not for | Swaps, limit orders, or opening and closing positions |
+| Best for | Live read-only quotes, 1inch API/SDK guidance and Aqua analytics |
+| Not for | Executing swaps, placing limit orders or opening and closing positions |
 | Account | None required |
 
 ## What it can answer
 
-- How a particular 1inch API or SDK works.
-- SDK example code for the common flows.
-- Aqua maker stats: TVL, fees, APY.
-- Which Aqua strategies are open, and how they are performing.
+- Live indicative same-chain swap quotes on EVM networks (no wallet address required).
+- How a particular 1inch API or SDK works across supported EVM chains and Solana.
+- Runnable TypeScript SDK example code for common integration flows.
+- Aqua maker stats, open strategies, strategy activity and volume.
 
-If you ask for a swap, a limit order or a position change, it says that this plugin cannot do that
-and points you to the full 1inch MCP server instead. That is deliberate, not a limitation to work
+If you ask to execute a swap, place a limit order or change an Aqua position, it explains that this
+plugin is read-only and cannot execute transactions. That is deliberate, not a limitation to work
 around.
 
 ## Installing
@@ -77,17 +77,10 @@ something the server does not return gets caught before review:
 
 ```
 $ python3 chatgpt-plugin/check-review-cases.py
-Find an API endpoint in the documentation
+Check a live same-chain swap quote
   OK   1 call(s), all expected fields present
 ...
 ```
-
-## Known limitation: `list_opened` ignores its chain filter
-
-`aqua` with `action: list_opened` accepts `chainId` but the endpoint behind it filters on `chainIds`,
-so every request returns the same mixed-chain feed, while `maker_stats` and `list_maker_strategies`
-do honour their filter. The plugin reports each row's `chainId` and does not present the feed as a
-single-chain list. Fixing the filter is a server-side change; it cannot be corrected in this package.
 
 ## Layout
 
@@ -100,7 +93,7 @@ chatgpt-plugin/
   assets/
     icon.png               square 256x256 composer icon
     logo.svg               listing logo
-  skills/                  instructions the assistant follows for docs and Aqua questions
+  skills/                  instructions the assistant follows for quotes, docs and Aqua questions
 ```
 
 Skills live in `skills/`. They are self-contained rather than shared with the other plugins in this
